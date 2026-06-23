@@ -1,0 +1,17 @@
+{
+  "name": "@ollama/openclaw-web-search",
+  "version": "0.2.2",
+  "description": "Ollama web search for OpenClaw",
+  "type": "module",
+  "main": "dist/index.js",
+  "files": [
+    "dist/index.js",
+    "index.ts",
+    "openclaw.plugin.json"
+  ],
+  "openclaw": {
+    "extensions": [
+      "./dist/index.js"
+    ]
+  }
+}

@@ -1,0 +1,341 @@
+{
+  "env": {
+    "ANTHROPIC_API_KEY": "<REDACTED>"
+  },
+  "agents": {
+    "defaults": {
+      "model": {
+        "primary": "anthropic/claude-sonnet-4-6"
+      },
+      "models": {
+        "custom-localhost-11434/mistral:7b": {
+          "alias": "ollama"
+        },
+        "Perplexity Sonar": {
+          "alias": "perplexity"
+        },
+        "anthropic/claude-sonnet-4-6": {
+          "alias": "claude"
+        }
+      },
+      "workspace": "C:\\Users\\kensm\\.openclaw\\workspace"
+    }
+  },
+  "channels": {
+    "zalouser": {
+      "dmPolicy": "pairing",
+      "enabled": true
+    }
+  },
+  "gateway": {
+    "auth": {
+      "mode": "token",
+      "token": "<REDACTED>"
+    },
+    "bind": "loopback",
+    "controlUi": {
+      "allowInsecureAuth": true
+    },
+    "mode": "local",
+    "nodes": {
+      "denyCommands": [
+        "camera.snap",
+        "camera.clip",
+        "screen.record",
+        "contacts.add",
+        "calendar.add",
+        "reminders.add",
+        "sms.send",
+        "sms.search"
+      ]
+    },
+    "port": 18789,
+    "tailscale": {
+      "mode": "off",
+      "resetOnExit": false
+    }
+  },
+  "meta": {
+    "lastTouchedAt": "2026-06-23T01:24:43.457Z",
+    "lastTouchedVersion": "2026.6.9"
+  },
+  "models": {
+    "mode": "merge",
+    "providers": {
+      "custom-localhost-11434": {
+        "api": "openai-completions",
+        "apiKey": "ollama",
+        "baseUrl": "http://localhost:11434/v1",
+        "models": [
+          {
+            "contextWindow": 16000,
+            "cost": {
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "input": 0,
+              "output": 0
+            },
+            "id": "mistral:7b",
+            "input": [
+              "text"
+            ],
+            "maxTokens": 4096,
+            "name": "mistral:7b (Custom Provider)",
+            "reasoning": false
+          }
+        ]
+      },
+      "ollama": {
+        "api": "ollama",
+        "apiKey": "ollama-local",
+        "baseUrl": "http://0.0.0.0:11434",
+        "models": [
+          {
+            "id": "llama3.1:8b",
+            "name": "llama3.1:8b",
+            "api": "ollama",
+            "reasoning": false,
+            "input": [
+              "text"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 16000,
+            "maxTokens": 8192,
+            "params": {
+              "num_ctx": 16000
+            }
+          },
+          {
+            "id": "mistral",
+            "name": "mistral",
+            "api": "ollama",
+            "reasoning": false,
+            "input": [
+              "text"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 32768,
+            "maxTokens": 8192,
+            "params": {
+              "num_ctx": 32768
+            }
+          }
+        ]
+      },
+      "perplexity": {
+        "baseUrl": "https://api.perplexity.ai",
+        "apiKey": "<REDACTED>",
+        "auth": "api-key",
+        "api": "openai-completions",
+        "models": [
+          {
+            "id": "sonar",
+            "name": "Perplexity Sonar",
+            "api": "openai-completions",
+            "reasoning": false,
+            "input": [
+              "text"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 200000,
+            "maxTokens": 8192,
+            "compat": {
+              "supportsTools": false
+            }
+          },
+          {
+            "id": "sonar-pro",
+            "name": "Perplexity Sonar Pro",
+            "input": [
+              "text"
+            ],
+            "contextWindow": 200000,
+            "maxTokens": 8192,
+            "reasoning": false,
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "api": "openai-completions",
+            "compat": {
+              "supportsTools": false
+            }
+          }
+        ]
+      }
+    }
+  },
+  "plugins": {
+    "allow": [
+      "zalouser",
+      "ollama",
+      "memory-core",
+      "perplexity",
+      "openclaw-web-search"
+    ],
+    "entries": {
+      "ollama": {
+        "enabled": true
+      },
+      "openclaw-web-search": {
+        "enabled": true
+      },
+      "perplexity": {
+        "enabled": true,
+        "config": {
+          "webSearch": {
+            "apiKey": "<REDACTED>"
+          }
+        }
+      },
+      "zalouser": {
+        "enabled": true
+      }
+    },
+    "bundledDiscovery": "compat"
+  },
+  "session": {
+    "dmScope": "per-channel-peer"
+  },
+  "tools": {
+    "alsoAllow": [
+      "ollama_web_fetch"
+    ],
+    "profile": "coding",
+    "web": {
+      "fetch": {
+        "enabled": false
+      },
+      "search": {
+        "enabled": true,
+        "provider": "perplexity"
+      }
+    }
+  },
+  "wizard": {
+    "lastRunAt": "2026-06-23T01:23:20.579Z",
+    "lastRunCommand": "doctor",
+    "lastRunMode": "local",
+    "lastRunVersion": "2026.6.9"
+  },
+  "skills": {
+    "entries": {
+      "1password": {
+        "enabled": false
+      },
+      "blogwatcher": {
+        "enabled": false
+      },
+      "blucli": {
+        "enabled": false
+      },
+      "camsnap": {
+        "enabled": false
+      },
+      "clawhub": {
+        "enabled": false
+      },
+      "coding-agent": {
+        "enabled": false
+      },
+      "discord": {
+        "enabled": false
+      },
+      "eightctl": {
+        "enabled": false
+      },
+      "gemini": {
+        "enabled": false
+      },
+      "gifgrep": {
+        "enabled": false
+      },
+      "gog": {
+        "enabled": false
+      },
+      "goplaces": {
+        "enabled": false
+      },
+      "himalaya": {
+        "enabled": false
+      },
+      "mcporter": {
+        "enabled": false
+      },
+      "nano-pdf": {
+        "enabled": false
+      },
+      "obsidian": {
+        "enabled": false
+      },
+      "openai-whisper": {
+        "enabled": false
+      },
+      "openai-whisper-api": {
+        "enabled": false
+      },
+      "openhue": {
+        "enabled": false
+      },
+      "oracle": {
+        "enabled": false
+      },
+      "ordercli": {
+        "enabled": false
+      },
+      "sag": {
+        "enabled": false
+      },
+      "session-logs": {
+        "enabled": false
+      },
+      "sherpa-onnx-tts": {
+        "enabled": false
+      },
+      "slack": {
+        "enabled": false
+      },
+      "songsee": {
+        "enabled": false
+      },
+      "sonoscli": {
+        "enabled": false
+      },
+      "spotify-player": {
+        "enabled": false
+      },
+      "summarize": {
+        "enabled": false
+      },
+      "trello": {
+        "enabled": false
+      },
+      "voice-call": {
+        "enabled": false
+      },
+      "wacli": {
+        "enabled": false
+      },
+      "xurl": {
+        "enabled": false
+      }
+    }
+  }
+}
